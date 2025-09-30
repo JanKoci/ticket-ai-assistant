@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ISSUE-001",
+    "title": "Login page crashes on mobile Safari",
+    "description": "Users report that the login page becomes unresponsive and crashes when accessing from mobile Safari browsers. The issue occurs after entering credentials and clicking the login button. Error appears to be related to JavaScript execution.",
+    "status": "resolved",
+    "affected_versions": ["1.2.1", "1.2.2", "1.2.3"],
+    "fixed_in_version": "1.3.0",
+    "created_date": "2024-08-15",
+    "assignee": "sarah.johnson",
+    "comments": [
+      { "author": "sarah.johnson", "message": "Unhandled promise rejection in the login form script caused the crash." },
+      { "author": "sarah.johnson", "message": "Added error handling and tested specifically in Safari 15+." }
+    ]
+  },
+  {
+    "id": "ISSUE-002",
+    "title": "Password reset emails not being delivered",
+    "description": "Multiple customers report not receiving password reset emails. The reset process appears to work on the frontend, but emails are not reaching user inboxes. Issue affects all email providers including Gmail, Outlook, and Yahoo.",
+    "status": "in_progress",
+    "affected_versions": ["1.3.0", "1.3.1"],
+    "fixed_in_version": null,
+    "created_date": "2024-09-02",
+    "assignee": "mike.chen",
+    "comments": [
+      { "author": "reporter", "message": "Users are saying they don’t get reset emails at all." },
+      { "author": "mike.chen", "message": "Checking SMTP logs — looks like mails are being rejected by Gmail and Outlook." },
+      { "author": "reporter", "message": "Yes, I just tested on Yahoo and it didn’t arrive either." },
+      { "author": "mike.chen", "message": "I suspect our domain isn’t passing SPF/DKIM properly. Investigating DNS records." }
+    ]
+  },
+  {
+    "id": "ISSUE-003",
+    "title": "Dashboard loading takes over 30 seconds",
+    "description": "Dashboard performance has significantly degraded. Users experience loading times of 30+ seconds when accessing the main dashboard. The issue is most pronounced for accounts with large amounts of historical data. Network requests show slow database queries.",
+    "status": "open",
+    "affected_versions": ["1.3.1", "1.3.2"],
+    "fixed_in_version": null,
+    "created_date": "2024-09-10",
+    "assignee": "alex.rodriguez",
+    "comments": [
+      { "author": "alex.rodriguez", "message": "Queries fetching historical data are not indexed correctly." },
+      { "author": "alex.rodriguez", "message": "Exploring query optimization and DB index creation." }
+    ]
+  },
+  {
+    "id": "ISSUE-004",
+    "title": "File upload fails for files larger than 10MB",
+    "description": "Users cannot upload files larger than 10MB through the web interface. Upload progress reaches 100% but then fails with a generic error message. Smaller files upload successfully. Issue occurs across all browsers.",
+    "status": "resolved",
+    "affected_versions": ["1.1.0", "1.1.1", "1.1.2", "1.2.0"],
+    "fixed_in_version": "1.2.1",
+    "created_date": "2024-07-22",
+    "assignee": "emma.davis",
+    "comments": [
+      { "author": "reporter", "message": "Upload always fails if the file is above 10MB." },
+      { "author": "emma.davis", "message": "The server had a 10MB request body limit in NGINX config." },
+      { "author": "reporter", "message": "Ah, that explains it." },
+      { "author": "emma.davis", "message": "Increased the limit to 50MB and verified uploads now succeed." }
+    ]
+  },
+  {
+    "id": "ISSUE-005",
+    "title": "Search function returns no results for certain keywords",
+    "description": "The global search functionality is not returning results for specific keywords, particularly those containing special characters or non-English text. Users report that searches that previously worked are now returning empty results.",
+    "status": "open",
+    "affected_versions": ["1.3.0"],
+    "fixed_in_version": null,
+    "created_date": "2024-08-28",
+    "assignee": "david.kim",
+    "comments": [
+      { "author": "david.kim", "message": "Reproduced with special characters like 'ñ' and 'ø'." },
+      { "author": "david.kim", "message": "Likely an issue with DB collation or search index not supporting UTF-8 fully." }
+    ]
+  },
+  {
+    "id": "ISSUE-006",
+    "title": "Mobile app crashes when uploading photos",
+    "description": "iOS and Android app versions crash consistently when users attempt to upload photos from their device gallery. The crash occurs immediately after photo selection. Issue affects both new and existing users.",
+    "status": "in_progress",
+    "affected_versions": ["2.1.0", "2.1.1"],
+    "fixed_in_version": null,
+    "created_date": "2024-09-05",
+    "assignee": "lisa.wang",
+    "comments": [
+      { "author": "reporter", "message": "Every time I select a photo, the app closes instantly." },
+      { "author": "lisa.wang", "message": "Checked crash logs — looks like an out-of-memory error when processing large images." },
+      { "author": "reporter", "message": "Confirmed, smaller images don’t crash." },
+      { "author": "lisa.wang", "message": "Working on compressing images before upload." }
+    ]
+  },
+  {
+    "id": "ISSUE-007",
+    "title": "Two-factor authentication setup fails",
+    "description": "Users cannot complete the two-factor authentication setup process. After scanning the QR code and entering the verification code, the system displays an 'invalid code' error even with correct codes. Issue prevents security-conscious users from enabling 2FA.",
+    "status": "resolved",
+    "affected_versions": ["1.2.3", "1.3.0"],
+    "fixed_in_version": "1.3.1",
+    "created_date": "2024-08-20",
+    "assignee": "james.taylor",
+    "comments": [
+      { "author": "james.taylor", "message": "Root cause: server time drift caused TOTP validation failures." },
+      { "author": "james.taylor", "message": "Fixed by syncing server NTP and adding 30s tolerance window." }
+    ]
+  },
+  {
+    "id": "ISSUE-008",
+    "title": "Data export feature generates corrupted CSV files",
+    "description": "When users export their data to CSV format, the resulting files are corrupted and cannot be opened in Excel or other spreadsheet applications. The issue affects exports of all data types and sizes.",
+    "status": "open",
+    "affected_versions": ["1.3.2"],
+    "fixed_in_version": null,
+    "created_date": "2024-09-12",
+    "assignee": "maria.gonzalez",
+    "comments": [
+      { "author": "maria.gonzalez", "message": "Corruption happens because of incorrect UTF-8 BOM handling." },
+      { "author": "maria.gonzalez", "message": "Investigating CSV writer library to add proper encoding." }
+    ]
+  },
+  {
+    "id": "ISSUE-009",
+    "title": "Notification settings reset to default after app update",
+    "description": "User notification preferences are being reset to default settings after installing app updates. Users who had customized their notification settings find them reverted, causing unwanted notifications or missing important alerts.",
+    "status": "resolved",
+    "affected_versions": ["1.3.0"],
+    "fixed_in_version": "1.3.1",
+    "created_date": "2024-08-25",
+    "assignee": "robert.brown",
+    "comments": [
+      { "author": "reporter", "message": "After updating, my notification preferences were reset." },
+      { "author": "robert.brown", "message": "We were overwriting stored preferences with defaults during migration." },
+      { "author": "reporter", "message": "Makes sense. Is it fixed now?" },
+      { "author": "robert.brown", "message": "Yes, fixed by merging defaults with existing user settings." }
+    ]
+  },
+  {
+    "id": "ISSUE-010",
+    "title": "API rate limiting too aggressive for legitimate usage",
+    "description": "The API rate limiting is triggering for legitimate usage patterns, blocking normal operations for integrated third-party applications. Customers with automated workflows are experiencing frequent 429 errors even with reasonable request frequencies.",
+    "status": "in_progress",
+    "affected_versions": ["1.3.1", "1.3.2"],
+    "fixed_in_version": null,
+    "created_date": "2024-09-08",
+    "assignee": "kevin.lee",
+    "comments": [
+      { "author": "kevin.lee", "message": "429 errors reproduce at only 50 requests/min, far below documented limit." },
+      { "author": "kevin.lee", "message": "Investigating if a misconfigured rate limiter was deployed." }
+    ]
+  },
+  {
+    "id": "ISSUE-011",
+    "title": "Dark mode toggle not working in settings",
+    "description": "Users cannot switch between light and dark mode using the toggle in settings. The toggle appears to work visually but the theme change is not applied to the interface. Issue affects both web and mobile applications.",
+    "status": "open",
+    "affected_versions": ["1.3.2"],
+    "fixed_in_version": null,
+    "created_date": "2024-09-14",
+    "assignee": "jennifer.martinez",
+    "comments": [
+      { "author": "reporter", "message": "Toggling dark mode doesn’t actually change the theme." },
+      { "author": "jennifer.martinez", "message": "Looks like the toggle updates state but doesn’t trigger theme reload." }
+    ]
+  },
+  {
+    "id": "ISSUE-012",
+    "title": "Billing page shows incorrect subscription status",
+    "description": "The billing page displays incorrect subscription information for some users. Active subscribers see their status as 'expired' or 'pending', while cancelled users sometimes show as 'active'. This causes confusion and unnecessary support contacts.",
+    "status": "resolved",
+    "affected_versions": ["1.2.2", "1.2.3"],
+    "fixed_in_version": "1.3.0",
+    "created_date": "2024-08-10",
+    "assignee": "thomas.wilson",
+    "comments": [
+      { "author": "thomas.wilson", "message": "Caused by inconsistent caching between billing microservice and frontend." },
+      { "author": "thomas.wilson", "message": "Fixed by forcing cache refresh and aligning API contract." }
+    ]
+  }
+]
